@@ -1,0 +1,36 @@
+{% extends 'cafe/base.html' %}
+{% load cafe_tags %}
+
+{% block title %}{{ menu.nama }} - Kopi Nusantara{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <a href="{% url 'cafe:home' %}" class="text-amber-800 hover:text-amber-900 mb-6 inline-block">&larr; Kembali ke Menu</a>
+
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden md:flex">
+        <div class="md:w-1/2 h-72 md:h-auto bg-gray-200">
+            {% if menu.gambar %}
+            <img src="{{ menu.gambar.url }}" alt="{{ menu.nama }}" class="w-full h-full object-cover">
+            {% else %}
+            <div class="w-full h-full flex items-center justify-center text-gray-400">
+                <svg class="w-24 h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            </div>
+            {% endif %}
+        </div>
+        <div class="md:w-1/2 p-8">
+            <span class="text-sm text-amber-700 bg-amber-50 px-3 py-1 rounded-full">{{ menu.kategori.nama }}</span>
+            <h1 class="font-display text-3xl font-bold text-gray-800 mt-4">{{ menu.nama }}</h1>
+            {% if menu.deskripsi %}
+            <p class="text-gray-600 mt-4 leading-relaxed">{{ menu.deskripsi }}</p>
+            {% endif %}
+            <p class="text-amber-900 font-bold text-2xl mt-6">{{ menu.harga_format }}</p>
+            <form method="post" action="{% url 'cafe:add_to_cart' menu.pk %}" class="mt-6">
+                {% csrf_token %}
+                <button type="submit" class="w-full bg-amber-800 text-white py-3 rounded-lg hover:bg-amber-900 transition font-medium text-lg">
+                    Tambah ke Keranjang
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

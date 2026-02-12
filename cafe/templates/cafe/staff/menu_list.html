@@ -1,0 +1,61 @@
+{% extends 'cafe/base_dashboard.html' %}
+{% load cafe_tags %}
+
+{% block page_title %}Kelola Menu{% endblock %}
+
+{% block dashboard_content %}
+<div class="flex justify-between items-center mb-6">
+    <p class="text-gray-500">{{ menus.count }} menu tersedia</p>
+    <a href="{% url 'cafe:menu_create' %}" class="bg-amber-800 text-white px-5 py-2 rounded-lg hover:bg-amber-900 transition font-medium">+ Tambah Menu</a>
+</div>
+
+<div class="bg-white rounded-xl shadow-md overflow-hidden">
+    <table class="w-full">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="text-left px-6 py-3 text-sm font-medium text-gray-500">Menu</th>
+                <th class="text-left px-6 py-3 text-sm font-medium text-gray-500">Kategori</th>
+                <th class="text-left px-6 py-3 text-sm font-medium text-gray-500">Harga</th>
+                <th class="text-left px-6 py-3 text-sm font-medium text-gray-500">Status</th>
+                <th class="text-right px-6 py-3 text-sm font-medium text-gray-500">Aksi</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for menu in menus %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-6 py-4">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-lg bg-gray-200 overflow-hidden flex-shrink-0">
+                            {% if menu.gambar %}
+                            <img src="{{ menu.gambar.url }}" class="w-full h-full object-cover">
+                            {% endif %}
+                        </div>
+                        <span class="ml-3 font-medium text-gray-800">{{ menu.nama }}</span>
+                    </div>
+                </td>
+                <td class="px-6 py-4 text-sm text-gray-500">{{ menu.kategori.nama }}</td>
+                <td class="px-6 py-4 text-sm font-medium text-gray-800">{{ menu.harga_format }}</td>
+                <td class="px-6 py-4">
+                    {% if menu.tersedia %}
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">Tersedia</span>
+                    {% else %}
+                    <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-medium">Habis</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4 text-right">
+                    <a href="{% url 'cafe:menu_edit' menu.pk %}" class="text-amber-800 hover:text-amber-900 text-sm font-medium mr-3">Edit</a>
+                    <form method="post" action="{% url 'cafe:menu_delete' menu.pk %}" class="inline" onsubmit="return confirm('Hapus menu ini?')">
+                        {% csrf_token %}
+                        <button type="submit" class="text-red-500 hover:text-red-700 text-sm font-medium">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="px-6 py-12 text-center text-gray-500">Belum ada menu.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

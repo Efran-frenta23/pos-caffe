@@ -1,0 +1,22 @@
+{% extends 'cafe/base_dashboard.html' %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-md">
+    <div class="bg-white rounded-xl shadow-md p-8">
+        <form method="post">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Nomor Meja</label>
+                {{ form.nomor_meja }}
+                {% if form.nomor_meja.errors %}<p class="text-red-500 text-sm mt-1">{{ form.nomor_meja.errors.0 }}</p>{% endif %}
+            </div>
+            <div class="flex space-x-3 mt-6">
+                <button type="submit" class="bg-amber-800 text-white px-6 py-2 rounded-lg hover:bg-amber-900 transition font-medium">Simpan</button>
+                <a href="{% url 'cafe:table_list' %}" class="border border-gray-300 text-gray-600 px-6 py-2 rounded-lg hover:bg-gray-50 transition">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

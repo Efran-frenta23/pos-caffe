@@ -1,0 +1,55 @@
+{% extends 'cafe/base.html' %}
+{% load cafe_tags %}
+
+{% block title %}Pesanan Berhasil - Kopi Nusantara{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto px-4 py-16 text-center">
+    <div class="bg-white rounded-xl shadow-lg p-8">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        </div>
+
+        <h1 class="font-display text-3xl font-bold text-gray-800 mb-2">Pesanan Berhasil!</h1>
+        <p class="text-gray-500 mb-6">Terima kasih atas pesanan Anda</p>
+
+        <div class="bg-gray-50 rounded-lg p-6 text-left mb-6">
+            <div class="flex justify-between mb-3">
+                <span class="text-gray-500">Order</span>
+                <span class="font-semibold">#{{ order.pk }}</span>
+            </div>
+            <div class="flex justify-between mb-3">
+                <span class="text-gray-500">Meja</span>
+                <span class="font-semibold">{{ order.table.nomor_meja }}</span>
+            </div>
+            <div class="flex justify-between mb-3">
+                <span class="text-gray-500">Status</span>
+                <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-medium">{{ order.get_status_order_display }}</span>
+            </div>
+            <hr class="my-3">
+            {% for item in order.items.all %}
+            <div class="flex justify-between text-sm py-1">
+                <span>{{ item.menu.nama }} x{{ item.jumlah }}</span>
+                <span>{{ item.subtotal|rupiah }}</span>
+            </div>
+            {% endfor %}
+            <hr class="my-3">
+            <div class="flex justify-between font-bold text-lg">
+                <span>Total</span>
+                <span class="text-amber-900">{{ order.total_format }}</span>
+            </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+            <a href="{% url 'cafe:receipt_pdf' order.pk %}" class="flex-1 bg-amber-800 text-white py-3 rounded-lg hover:bg-amber-900 transition font-medium">
+                Download Struk PDF
+            </a>
+            <a href="{% url 'cafe:receipt_thermal' order.pk %}" target="_blank" class="flex-1 border border-amber-800 text-amber-800 py-3 rounded-lg hover:bg-amber-50 transition font-medium">
+                Struk Thermal
+            </a>
+        </div>
+
+        <a href="{% url 'cafe:home' %}" class="inline-block mt-6 text-amber-800 hover:text-amber-900">Kembali ke Menu</a>
+    </div>
+</div>
+{% endblock %}

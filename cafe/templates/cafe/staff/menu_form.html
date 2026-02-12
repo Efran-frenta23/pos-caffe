@@ -1,0 +1,48 @@
+{% extends 'cafe/base_dashboard.html' %}
+
+{% block page_title %}{{ title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-2xl">
+    <div class="bg-white rounded-xl shadow-md p-8">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nama Menu</label>
+                    {{ form.nama }}
+                    {% if form.nama.errors %}<p class="text-red-500 text-sm mt-1">{{ form.nama.errors.0 }}</p>{% endif %}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+                    {{ form.deskripsi }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Harga (Rp)</label>
+                    {{ form.harga }}
+                    {% if form.harga.errors %}<p class="text-red-500 text-sm mt-1">{{ form.harga.errors.0 }}</p>{% endif %}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
+                    {{ form.kategori }}
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Gambar</label>
+                    {{ form.gambar }}
+                    {% if menu.gambar %}
+                    <p class="text-sm text-gray-500 mt-1">Gambar saat ini: {{ menu.gambar.name }}</p>
+                    {% endif %}
+                </div>
+                <div class="flex items-center space-x-3">
+                    {{ form.tersedia }}
+                    <label class="text-sm font-medium text-gray-700">Tersedia</label>
+                </div>
+            </div>
+            <div class="flex space-x-3 mt-8">
+                <button type="submit" class="bg-amber-800 text-white px-6 py-2 rounded-lg hover:bg-amber-900 transition font-medium">Simpan</button>
+                <a href="{% url 'cafe:menu_list' %}" class="border border-gray-300 text-gray-600 px-6 py-2 rounded-lg hover:bg-gray-50 transition">Batal</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

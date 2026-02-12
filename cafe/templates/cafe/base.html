@@ -1,0 +1,87 @@
+{% load static %}
+{% load cafe_tags %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kopi Nusantara{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            50: '#fdf8f0',
+                            100: '#f5e6d3',
+                            200: '#e8c9a0',
+                            300: '#d4a574',
+                            400: '#c4864f',
+                            500: '#b5693a',
+                            600: '#9a5230',
+                            700: '#7c3f28',
+                            800: '#6b3422',
+                            900: '#5a2c1e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 font-body min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-amber-900 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="{% url 'cafe:home' %}" class="flex items-center space-x-2">
+                    <span class="text-2xl">&#9749;</span>
+                    <span class="font-display text-white text-xl font-bold">Kopi Nusantara</span>
+                </a>
+                <div class="flex items-center space-x-4">
+                    <a href="{% url 'cafe:home' %}" class="text-amber-100 hover:text-white transition">Menu</a>
+                    <a href="{% url 'cafe:cart' %}" class="relative text-amber-100 hover:text-white transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"></path>
+                        </svg>
+                    </a>
+                    {% if user.is_staff %}
+                        <a href="{% url 'cafe:dashboard' %}" class="bg-amber-700 text-white px-4 py-2 rounded-lg hover:bg-amber-800 transition text-sm">Dashboard</a>
+                        <a href="{% url 'cafe:logout' %}" class="text-amber-200 hover:text-white text-sm">Logout</a>
+                    {% else %}
+                        <a href="{% url 'cafe:login' %}" class="text-amber-200 hover:text-white text-sm">Staff Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 mt-4">
+        {% for message in messages %}
+        <div class="p-4 mb-2 rounded-lg {% if message.tags == 'success' %}bg-green-100 text-green-800{% elif message.tags == 'error' %}bg-red-100 text-red-800{% elif message.tags == 'warning' %}bg-yellow-100 text-yellow-800{% else %}bg-blue-100 text-blue-800{% endif %}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-amber-900 text-amber-200 text-center py-6 mt-12">
+        <p class="font-display text-lg">Kopi Nusantara</p>
+        <p class="text-sm mt-1">Fresh Brew, Good Vibes</p>
+    </footer>
+</body>
+</html>

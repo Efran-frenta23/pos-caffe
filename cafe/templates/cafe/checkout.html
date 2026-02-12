@@ -1,0 +1,70 @@
+{% extends 'cafe/base.html' %}
+{% load cafe_tags %}
+
+{% block title %}Checkout - Kopi Nusantara{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="font-display text-3xl font-bold text-gray-800 mb-8">Checkout</h1>
+
+    <div class="grid md:grid-cols-3 gap-8">
+        <!-- Order Summary -->
+        <div class="md:col-span-2">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="p-6 bg-amber-50 border-b border-amber-100">
+                    <h2 class="font-semibold text-amber-900">Ringkasan Pesanan</h2>
+                </div>
+                <div class="divide-y divide-gray-100">
+                    {% for item in items %}
+                    <div class="flex items-center justify-between p-4">
+                        <div>
+                            <p class="font-medium text-gray-800">{{ item.menu.nama }}</p>
+                            <p class="text-sm text-gray-500">{{ item.qty }} x {{ item.menu.harga_format }}</p>
+                        </div>
+                        <p class="font-semibold text-gray-800">{{ item.subtotal|rupiah }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="p-4 bg-gray-50 flex justify-between items-center">
+                    <span class="font-semibold text-gray-600">Total</span>
+                    <span class="text-xl font-bold text-amber-900">{{ total|rupiah }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Selection -->
+        <div>
+            <form method="post" action="{% url 'cafe:checkout' %}">
+                {% csrf_token %}
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h2 class="font-semibold text-gray-800 mb-4">Pilih Meja</h2>
+
+                    {% if tables %}
+                    <div class="grid grid-cols-3 gap-3">
+                        {% for table in tables %}
+                        <label class="cursor-pointer">
+                            <input type="radio" name="table_id" value="{{ table.pk }}" class="hidden peer" required>
+                            <div class="p-4 text-center border-2 border-gray-200 rounded-xl peer-checked:border-amber-800 peer-checked:bg-amber-50 hover:border-amber-400 transition">
+                                <span class="text-2xl font-bold text-gray-700">{{ table.nomor_meja }}</span>
+                                <p class="text-xs text-green-600 mt-1 font-medium">Kosong</p>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-red-500 text-sm">Tidak ada meja kosong saat ini.</p>
+                    {% endif %}
+
+                    {% if tables %}
+                    <button type="submit" class="w-full mt-6 bg-amber-800 text-white py-3 rounded-lg hover:bg-amber-900 transition font-medium text-lg">
+                        Pesan Sekarang
+                    </button>
+                    {% endif %}
+                </div>
+            </form>
+
+            <a href="{% url 'cafe:cart' %}" class="block text-center text-amber-800 hover:text-amber-900 mt-4 text-sm">&larr; Kembali ke Keranjang</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

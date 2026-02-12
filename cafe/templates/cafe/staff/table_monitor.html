@@ -1,0 +1,41 @@
+{% extends 'cafe/base_dashboard.html' %}
+
+{% block page_title %}Monitoring Meja{% endblock %}
+
+{% block dashboard_content %}
+<div class="mb-6">
+    <div class="flex items-center space-x-6 text-sm">
+        <span class="flex items-center"><span class="w-3 h-3 bg-green-500 rounded-full mr-2"></span> Kosong</span>
+        <span class="flex items-center"><span class="w-3 h-3 bg-red-500 rounded-full mr-2"></span> Terisi</span>
+    </div>
+</div>
+
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+    {% for table in tables %}
+    <a href="{% url 'cafe:table_detail' table.pk %}" class="block group">
+        <div class="rounded-2xl p-8 text-center transition transform hover:scale-105 shadow-md
+            {% if table.status %}
+                bg-green-50 border-2 border-green-200 hover:border-green-400
+            {% else %}
+                bg-red-50 border-2 border-red-200 hover:border-red-400
+            {% endif %}">
+            <div class="text-5xl font-bold {% if table.status %}text-green-700{% else %}text-red-700{% endif %}">
+                {{ table.nomor_meja }}
+            </div>
+            <p class="mt-3 font-medium text-sm {% if table.status %}text-green-600{% else %}text-red-600{% endif %}">
+                {% if table.status %}
+                    Kosong
+                {% else %}
+                    Terisi
+                {% endif %}
+            </p>
+        </div>
+    </a>
+    {% empty %}
+    <div class="col-span-full text-center py-12 text-gray-500">
+        <p>Belum ada meja terdaftar.</p>
+        <a href="{% url 'cafe:table_create' %}" class="text-amber-800 hover:text-amber-900 mt-2 inline-block">+ Tambah Meja</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

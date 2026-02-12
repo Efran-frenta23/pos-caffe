@@ -1,0 +1,62 @@
+{% extends 'cafe/base_dashboard.html' %}
+{% load cafe_tags %}
+
+{% block page_title %}Order #{{ order.pk }}{% endblock %}
+
+{% block dashboard_content %}
+<a href="{% url 'cafe:order_list' %}" class="text-amber-800 hover:text-amber-900 text-sm mb-6 inline-block">&larr; Kembali ke Order</a>
+
+<div class="max-w-2xl">
+    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+        <div class="p-6 bg-amber-50 border-b border-amber-100 flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold text-gray-800">Order #{{ order.pk }}</h2>
+                <p class="text-sm text-gray-500 mt-1">{{ order.tanggal|date:"d M Y H:i" }}</p>
+            </div>
+            <span class="px-4 py-2 rounded-full text-sm font-medium {% if order.status_order == 'aktif' %}bg-yellow-100 text-yellow-800{% elif order.status_order == 'selesai' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+                {{ order.get_status_order_display }}
+            </span>
+        </div>
+
+        <div class="p-6">
+            <div class="flex justify-between text-sm mb-4">
+                <span class="text-gray-500">Meja</span>
+                <span class="font-medium">{{ order.table.nomor_meja|default:'-' }}</span>
+            </div>
+
+            <h3 class="font-semibold text-gray-700 mb-3">Item Pesanan</h3>
+            <div class="space-y-2">
+                {% for item in items %}
+                <div class="flex justify-between py-2 border-b border-gray-100">
+                    <div>
+                        <span class="font-medium text-gray-800">{{ item.menu.nama }}</span>
+                        <span class="text-sm text-gray-500 ml-2">x{{ item.jumlah }}</span>
+                    </div>
+                    <span class="font-medium text-gray-800">{{ item.subtotal|rupiah }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="flex justify-between mt-4 pt-4 border-t-2 border-gray-200 text-lg font-bold">
+                <span>Total</span>
+                <span class="text-amber-900">{{ order.total_format }}</span>
+            </div>
+        </div>
+
+        <div class="p-6 bg-gray-50 flex space-x-3">
+            {% if order.status_order == 'aktif' %}
+            <form method="post" action="{% url 'cafe:order_complete' order.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition font-medium">Tandai Selesai</button>
+            </form>
+            <form method="post" action="{% url 'cafe:order_cancel' order.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="bg-red-500 text-white px-5 py-2 rounded-lg hover:bg-red-600 transition font-medium">Batalkan</button>
+            </form>
+            {% endif %}
+            <a href="{% url 'cafe:receipt_pdf' order.pk %}" class="border border-amber-800 text-amber-800 px-5 py-2 rounded-lg hover:bg-amber-50 transition font-medium">Download PDF</a>
+            <a href="{% url 'cafe:receipt_thermal' order.pk %}" target="_blank" class="border border-gray-300 text-gray-600 px-5 py-2 rounded-lg hover:bg-gray-50 transition font-medium">Thermal</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

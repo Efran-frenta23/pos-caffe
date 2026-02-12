@@ -1,0 +1,101 @@
+{% load static %}
+{% load cafe_tags %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard - Kopi Nusantara{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        .font-display { font-family: 'Playfair Display', serif; }
+        .font-body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 font-body min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-amber-900 min-h-screen fixed left-0 top-0 shadow-xl z-40">
+        <div class="p-6">
+            <a href="{% url 'cafe:dashboard' %}" class="flex items-center space-x-2">
+                <span class="text-2xl">&#9749;</span>
+                <span class="font-display text-white text-lg font-bold">Kopi Nusantara</span>
+            </a>
+            <p class="text-amber-300 text-xs mt-1">POS Dashboard</p>
+        </div>
+
+        <nav class="mt-4">
+            <a href="{% url 'cafe:dashboard' %}" class="flex items-center px-6 py-3 text-amber-100 hover:bg-amber-800 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Dashboard
+            </a>
+            <a href="{% url 'cafe:menu_list' %}" class="flex items-center px-6 py-3 text-amber-100 hover:bg-amber-800 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                Kelola Menu
+            </a>
+            <a href="{% url 'cafe:table_list' %}" class="flex items-center px-6 py-3 text-amber-100 hover:bg-amber-800 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                Kelola Meja
+            </a>
+            <a href="{% url 'cafe:table_monitor' %}" class="flex items-center px-6 py-3 text-amber-100 hover:bg-amber-800 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Monitoring Meja
+            </a>
+            <a href="{% url 'cafe:order_list' %}" class="flex items-center px-6 py-3 text-amber-100 hover:bg-amber-800 transition">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                Order
+            </a>
+
+            {% if user.is_superuser %}
+            <div class="border-t border-amber-700 mt-4 pt-4">
+                <p class="px-6 text-amber-400 text-xs uppercase tracking-wider mb-2">Owner Menu</p>
+                <a href="{% url 'cafe:karyawan_list' %}" class="flex items-center px-6 py-3 text-amber-100 hover:bg-amber-800 transition">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    Kelola Karyawan
+                </a>
+                <a href="{% url 'cafe:generate_superuser' %}" class="flex items-center px-6 py-3 text-amber-100 hover:bg-amber-800 transition">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path></svg>
+                    Generate Superuser
+                </a>
+            </div>
+            {% endif %}
+        </nav>
+
+        <div class="absolute bottom-0 w-full p-4 border-t border-amber-700">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-white text-sm font-medium">{{ user.get_full_name|default:user.username }}</p>
+                    <p class="text-amber-300 text-xs">{% if user.is_superuser %}Owner{% else %}Karyawan{% endif %}</p>
+                </div>
+                <a href="{% url 'cafe:logout' %}" class="text-amber-300 hover:text-white transition" title="Logout">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="ml-64 flex-1 min-h-screen">
+        <!-- Top bar -->
+        <header class="bg-white shadow-sm px-8 py-4 flex items-center justify-between">
+            <h1 class="text-xl font-semibold text-gray-800">{% block page_title %}Dashboard{% endblock %}</h1>
+            <a href="{% url 'cafe:home' %}" class="text-amber-800 hover:text-amber-900 text-sm" target="_blank">Lihat Website &rarr;</a>
+        </header>
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="px-8 pt-4">
+            {% for message in messages %}
+            <div class="p-4 mb-2 rounded-lg {% if message.tags == 'success' %}bg-green-100 text-green-800{% elif message.tags == 'error' %}bg-red-100 text-red-800{% elif message.tags == 'warning' %}bg-yellow-100 text-yellow-800{% else %}bg-blue-100 text-blue-800{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="p-8">
+            {% block dashboard_content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends 'cafe/base_dashboard.html' %}
+{% load cafe_tags %}
+
+{% block page_title %}Meja {{ table.nomor_meja }}{% endblock %}
+
+{% block dashboard_content %}
+<a href="{% url 'cafe:table_monitor' %}" class="text-amber-800 hover:text-amber-900 text-sm mb-6 inline-block">&larr; Kembali ke Monitoring</a>
+
+<div class="max-w-lg">
+    <div class="bg-white rounded-xl shadow-md p-8">
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Meja {{ table.nomor_meja }}</h2>
+            {% if table.status %}
+            <span class="bg-green-100 text-green-800 px-4 py-2 rounded-full font-medium">Kosong</span>
+            {% else %}
+            <span class="bg-red-100 text-red-800 px-4 py-2 rounded-full font-medium">Terisi</span>
+            {% endif %}
+        </div>
+
+        {% if order %}
+        <div class="border-t pt-6">
+            <h3 class="font-semibold text-gray-700 mb-4">Order Aktif #{{ order.pk }}</h3>
+            <div class="space-y-2">
+                {% for item in order.items.all %}
+                <div class="flex justify-between text-sm">
+                    <span>{{ item.menu.nama }} x{{ item.jumlah }}</span>
+                    <span class="font-medium">{{ item.subtotal|rupiah }}</span>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="flex justify-between mt-4 pt-4 border-t font-bold text-lg">
+                <span>Total</span>
+                <span class="text-amber-900">{{ order.total_format }}</span>
+            </div>
+
+            <div class="flex space-x-3 mt-6">
+                <form method="post" action="{% url 'cafe:order_complete' order.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition font-medium">Selesai</button>
+                </form>
+                <form method="post" action="{% url 'cafe:order_cancel' order.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="bg-red-500 text-white px-5 py-2 rounded-lg hover:bg-red-600 transition font-medium">Batalkan</button>
+                </form>
+                <a href="{% url 'cafe:receipt_pdf' order.pk %}" class="border border-amber-800 text-amber-800 px-5 py-2 rounded-lg hover:bg-amber-50 transition font-medium">PDF</a>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-gray-500">Tidak ada order aktif di meja ini.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
